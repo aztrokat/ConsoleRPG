@@ -10,28 +10,30 @@ Before making my first commit, I maintained four separate versions of this appli
 * Derived classes (children) inheriting constructors, methods, and fields from the parent class
 * Method and property overriding in child classes
 
+## Class diagram
+<img src="CharacterDiagram.png" width=580>
+
 **For developers:** These files are intended to be imported into a standard C# Console Application project as an architectural foundation.
 
 ### New Features
 
-* Added a new `Ranger` class derived from `Character`.
-* Added `bullet` as the `Ranger` attack type.
-* Added a `Ranger`-specific `ShowAttackMessage()` implementation.
-* Added an additional attack test after the target has been defeated.
+* Created a UML class diagram representing the current class structure.
 
 ### Fixes
 
-* Fixed the logic for handling attacks against unconscious targets.
-* The unconscious-target message is now displayed only when the target was already unconscious before the attack.
-* Fixed the incorrect behavior from Version 2, where the unconscious-target message could appear after the target was defeated by the current attack.
-* Improved comments describing the target state check and `ShowAttackMessage()` behavior.
+* Changed `_health` and `_maxHealth` from `protected` to `private`, improving encapsulation.
+* Added comments explaining the purpose of several methods and sections of the code.
+* Added a comment explaining why health is explicitly set to `0` in `OnDead()`.
 
 ### Known Issues
 
 * The constructor still checks `health <= maxHealth` instead of `health <= _maxHealth`.
-* `_name`, `_health`, and `_maxHealth` are still `protected`, which weakens encapsulation.
-* `ShowAttackMessage()` is still a `virtual` method with an empty implementation instead of an `abstract` method.
+* `_name` is still `protected`, allowing derived classes to access it directly.
+* `ShowAttackMessage()` is still `virtual` with an empty implementation instead of `abstract`.
 * There is a typo: `unconcious` should be `unconscious`.
-* `Heal()` can report `0` health restored when the character is already at maximum health.
 * `ArePointsValid()` uses a strict `<` comparison, so a value exactly equal to the limit is considered invalid.
-* The `Warrior`, `Mage`, `Archer`, and `Ranger` classes contain duplicated structure.
+* `Heal()` can report `0` health restored when the character is already at maximum health.
+* The `Warrior`, `Mage`, `Archer`, and `Ranger` classes still contain duplicated structure.
+* Test code is still located directly inside `Main()`.
+* All classes are still contained in a single source file.
+* The project has not yet been converted into a `.sln` solution.

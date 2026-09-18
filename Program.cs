@@ -29,6 +29,8 @@ class Program {
         Console.WriteLine();
     }
     
+    diluc.Attack(fatuiAgent, 10);
+    
   }
 }
 
@@ -89,7 +91,6 @@ abstract class Character {
         
     }
     
-    
     protected bool IsAlive() {
         return _health > 0;
     }
@@ -135,15 +136,17 @@ abstract class Character {
     public void Attack(Character target, float points) {
         if( ArePointsValid(points, 0.2f) )
         {
-            // Alive target was attacked
-            if( target.IsAlive() ) {
+            // If the target is already dead before the attack, the message shows
+            if( !target.IsAlive() ) {
+                Console.WriteLine($"{target._name} is unconcious and cannot be attacked.");
+            }
+            else {
+                // Target takes damage if is still alive
                 ShowMessage($"{_name} attacks {target._name} with {AttackType}.\nDamage points caused:", points);
                 target.GetDamage(points);
-                
-                if(target.IsAlive()) ShowAttackMessage();
-                else Console.WriteLine($"{target._name} is unconcious and cannot be attacked.");
 
-                
+                // Shows attack message if the target is still alive
+                if(target.IsAlive()) ShowAttackMessage();
             }
         }
         else ShowMessage("Unsuccessful attack.");
@@ -189,5 +192,17 @@ class Archer : Character {
     
     public override void ShowAttackMessage() {
         Console.WriteLine($"{_name} is such a good archer!");
+    }
+}
+
+class Ranger : Character {
+    
+    protected override string AttackType => "bullet";
+    
+    public Ranger(string name, float health, float maxHealth)
+            : base(name, health, maxHealth) { }
+    
+    public override void ShowAttackMessage() {
+        Console.WriteLine($"{_name} is such a good ranger!");
     }
 }

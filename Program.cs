@@ -1,8 +1,43 @@
+using System;
+
+class Program {
+  static void Main()
+  {
+    Warrior diluc = new Warrior("Diluc", 100, 100);
+    Archer fatuiAgent = new Archer("Ivan", 100, 120);
+     
+    diluc.Attack(fatuiAgent, 15);
+    Console.WriteLine();
+    
+    fatuiAgent.Attack(diluc, 99);
+    Console.WriteLine();
+    
+    fatuiAgent.Attack(diluc, 10);
+    Console.WriteLine();
+    
+    Console.WriteLine($"{diluc.GetName()}\'s health is {diluc.GetHealth()}");
+    Console.WriteLine($"{fatuiAgent.GetName()}\'s health is {fatuiAgent.GetHealth()}");
+    Console.WriteLine();
+    
+    for(int i = 0; i < 2; i++) {
+        fatuiAgent.Heal(30);
+        Console.WriteLine();
+    }
+    
+    for(int i = 0; i < 12; i++) {
+        diluc.Attack(fatuiAgent, 10);
+        Console.WriteLine();
+    }
+    
+  }
+}
+
+
 abstract class Character {
-    private string _name;
-    private float _health;
-    private float _maxHealth;
-    protected abstract string _attackType { get; } // Overwritten in children
+    protected string _name;
+    protected float _health;
+    protected float _maxHealth;
+    protected abstract string AttackType { get; } // Overwritten in children
     
     public Character(string name, float health, float maxHealth) {
         if (IsNameValid(name)) {
@@ -12,10 +47,12 @@ abstract class Character {
         if (maxHealth > 0) {
             _maxHealth = maxHealth;
         }
+        else _maxHealth = 100;
         
         if (health > 0 && health <= maxHealth) {
             _health = health;
         }
+        else _health = _maxHealth;
     }
     
     // Method for name validation
@@ -42,86 +79,84 @@ abstract class Character {
         if (IsNameValid(_name)) {
             return _name;
         }
+        else return "Invalid name";
     }
     
     // Health getter in percentage form
     public string GetHealth() {
-        if (_health != null && _maxHealth != null) {
-            var healthPercentage = (_health / _maxHealth) * 100;
-            return $"{healthPercentage:0.0}%";
+        var healthPercentage = (_health / _maxHealth) * 100;
+        return $"{healthPercentage:0.0}%";
+        
+    }
+    
+    
+    protected bool IsAlive() {
+        return _health > 0;
+    }
+    
+    protected void ShowMessage(string message, float points = 0) {
+        Console.WriteLine($"{message} {points:0.0}");
+    }
+    
+    // Healing method
+    public void Heal(float points) {
+        if( ArePointsValid(points, 0.3f) )
+        {
+            _health += points;
+            
+            if (_health > _maxHealth) {
+                points -= (_health - _maxHealth);
+                _health = _maxHealth;
+            }
+            
+            ShowMessage($"{_name} has healed themselves.\nCurrent health: {_health}.\nHealth points restored: ", points);
         }
+        else Console.WriteLine($"Unsuccessful healing");
+        
     }
     
     // Method of character dying
     protected void OnDead() {
         _health = 0; //In case health is negative, it becomes 0
-        ShowMessage(@"{_name} is knocked down.
-                      Use health potion to revive.
-                      Current health is", _health);
-    }
-    
-    // Also the string marker of the action type can be added to parameters
-    protected void ShowMessage(string message, float points = 0) {
-        Console.WriteLine($"{message} {points:0.0}");
+        ShowMessage($"{_name} has been knocked down.\nUse health potion to revive.\nCurrent health is", _health);
     }
     
     // Method of taking damage
-    public void GetDamage(float points) {
-        if ( ArePointsValid(points, 0.4) )
-        {
-            _health -= points;
+    protected void GetDamage(float points) {
+        _health -= points;
             
-            // Character dies if health <= 0
-            if (_health <= 0) {
-                OnDead();
-            }
+        // Death check
+        if (!IsAlive()) {
+            OnDead();
         }
-        else ShowMessage($"{_name} dodges.\nDamage taken:");
-    }
-    
-    // Healing method
-    public void ToHeal(float points) {
-        if( ArePointsValid(points, 0.3) )
-        {
-            _health += points;
-            ShowMessage(@"{_name} has healed themselves.
-                          Current health: {_health}.
-                          Health points restored:", points);
-        }
-        else ShowMessage(@"Unsuccessful healing.
-                           Current health: {_health}.
-                           Health points restored:", points);
-        
     }
     
     // Method of attacking an other character. Will be overwritten in children
-    public void Attack(Character attackedChar, float points) {
-        if( ArePointsValid(points, 0.2) )
+    public void Attack(Character target, float points) {
+        if( ArePointsValid(points, 0.2f) )
         {
-            if(attackedChar._health > 0) {
-                attackedChar._health -= points;
-                ShowMessage($"{_name} attacks {attackedChar._name} with {_attackType}.\nDamage points caused:", points);
-                ShowAttackMessage();
-            }
-            
-            if (attackedChar._health <= 0) {
-                attackedChar.OnDead();
-                ShowMessage($"{_name} knocked down {attackedChar._name}!\nDamage points caused:", points);
+            // Alive target was attacked
+            if( target.IsAlive() ) {
+                ShowMessage($"{_name} attacks {target._name} with {AttackType}.\nDamage points caused:", points);
+                target.GetDamage(points);
+                
+                if(target.IsAlive()) ShowAttackMessage();
+                else Console.WriteLine($"{target._name} is unconcious and cannot be attacked.");
+
+                
             }
         }
-        else ShowMessage($"Unsuccessful attack. {attackedChar._name} dodged.\nDamage points caused:");
+        else ShowMessage("Unsuccessful attack.");
     }
     
-    public virtual void ShowAttackMessage() { //Will be overwritten in children
-        return;
-    }
+    public virtual void ShowAttackMessage() { } // Overwritten in children
     
 }
 
 
 class Warrior : Character {
     
-    protected override string _attackType => "sword";
+    protected override string AttackType => "sword";
     
     public Warrior(string name, float health, float maxHealth)
             : base(name, health, maxHealth) { }
@@ -134,7 +169,7 @@ class Warrior : Character {
 
 class Mage : Character {
     
-    protected override string _attackType => "spell";
+    protected override string AttackType => "spell";
     
     public Mage(string name, float health, float maxHealth)
             : base(name, health, maxHealth) { }
@@ -147,7 +182,7 @@ class Mage : Character {
 
 class Archer : Character {
     
-    protected override string _attackType => "arrow";
+    protected override string AttackType => "arrow";
     
     public Archer(string name, float health, float maxHealth)
             : base(name, health, maxHealth) { }

@@ -9,34 +9,29 @@ Before making my first commit, I maintained four separate versions of this appli
 * An abstract base class serving as a template for its children
 * Derived classes (children) inheriting constructors, methods, and fields from the parent class
 * Method and property overriding in child classes
-## Current Project State
-Please note that this initial version contains only core class structures and data models (`Character` and its subclasses). It does not include a `Main` method or an executable loop yet.
 
 **For developers:** These files are intended to be imported into a standard C# Console Application project as an architectural foundation.
 
 ### New Features
 
-* Added `IsAlive()` to centralize character state checking.
-* Added a dedicated `GetDamage()` method for handling damage and death.
-* Added health overflow protection to `Heal()`.
-* Added a default `maxHealth` value of `100` for invalid maximum health input.
-* Added repeated attack and healing tests using `for` loops.
-* Renamed `ToHeal()` to `Heal()`.
-* Renamed `_attackType` to `AttackType`.
+* Added a new `Ranger` class derived from `Character`.
+* Added `bullet` as the `Ranger` attack type.
+* Added a `Ranger`-specific `ShowAttackMessage()` implementation.
+* Added an additional attack test after the target has been defeated.
 
 ### Fixes
 
-* Removed incorrect `null` checks for `float` fields in `GetHealth()`.
-* Fixed `GetName()` so that it always returns a value.
-* Moved the death check from `Attack()` to `GetDamage()`.
-* Refactored `Attack()` to use `GetDamage()` instead of directly modifying the target's health.
-* Added a check to prevent attacking a character who is already unconscious.
-* Improved separation of responsibilities between attack, damage, and death handling.
+* Fixed the logic for handling attacks against unconscious targets.
+* The unconscious-target message is now displayed only when the target was already unconscious before the attack.
+* Fixed the incorrect behavior from Version 2, where the unconscious-target message could appear after the target was defeated by the current attack.
+* Improved comments describing the target state check and `ShowAttackMessage()` behavior.
 
 ### Known Issues
 
-* The constructor checks `health <= maxHealth` instead of `health <= _maxHealth`, which can cause incorrect health initialization when an invalid `maxHealth` is provided.
-* The `"is unconscious and cannot be attacked"` message is displayed when the target dies from the current attack, rather than when an already unconscious character is attacked.
-* Attacking an already unconscious character currently produces no message.
-* `ShowAttackMessage()` is `virtual` with an empty implementation; it could be `abstract` if every derived class is required to override it.
-* `_name`, `_health`, and `_maxHealth` were changed from `private` to `protected`, which provides derived classes with more access than they currently require and weakens encapsulation.
+* The constructor still checks `health <= maxHealth` instead of `health <= _maxHealth`.
+* `_name`, `_health`, and `_maxHealth` are still `protected`, which weakens encapsulation.
+* `ShowAttackMessage()` is still a `virtual` method with an empty implementation instead of an `abstract` method.
+* There is a typo: `unconcious` should be `unconscious`.
+* `Heal()` can report `0` health restored when the character is already at maximum health.
+* `ArePointsValid()` uses a strict `<` comparison, so a value exactly equal to the limit is considered invalid.
+* The `Warrior`, `Mage`, `Archer`, and `Ranger` classes contain duplicated structure.

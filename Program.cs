@@ -34,11 +34,18 @@ class Program {
   }
 }
 
+// TODO Add experience points
+// TODO Add character levels and stats upgrades
+// TODO Refine interpolation for long text using triple quotes
+// TODO Revise my code according to The Style Convention
+// TODO Put test code in Main() to the seperate method Test()
+// TODO Turn the program into .sln file (Visual Studio) and split the classes
+// TODO Make ShowAttackMessage() in Character class abstract
 
 abstract class Character {
     protected string _name;
-    protected float _health;
-    protected float _maxHealth;
+    private float _health;
+    private float _maxHealth;
     protected abstract string AttackType { get; } // Overwritten in children
     
     public Character(string name, float health, float maxHealth) {
@@ -132,7 +139,8 @@ abstract class Character {
         }
     }
     
-    // Method of attacking an other character. Will be overwritten in children
+    // Common attack method for all characters
+    // Attack-specific behavior is provided by ShowAttackMessage()
     public void Attack(Character target, float points) {
         if( ArePointsValid(points, 0.2f) )
         {
@@ -141,7 +149,7 @@ abstract class Character {
                 Console.WriteLine($"{target._name} is unconcious and cannot be attacked.");
             }
             else {
-                // Target takes damage if is still alive
+                // Executes if the target is alive before being attacked
                 ShowMessage($"{_name} attacks {target._name} with {AttackType}.\nDamage points caused:", points);
                 target.GetDamage(points);
 

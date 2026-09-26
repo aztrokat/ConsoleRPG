@@ -9,7 +9,7 @@
             <mxRectangle height="30" width="90" x="60" y="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-2" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# _name: string" vertex="1">
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-2" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _name: string" vertex="1">
           <mxGeometry height="26" width="250" y="26" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-5" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _health: float" vertex="1">
@@ -45,7 +45,7 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-14" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# IsAlive() : bool" vertex="1">
           <mxGeometry height="26" width="250" y="320" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-15" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# ShowMessage(message: string, points: float = 0) : void" vertex="1">
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-15" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# Message(message: string) : void" vertex="1">
           <mxGeometry height="36" width="250" y="346" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-16" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Heal(points: float) : void" vertex="1">
@@ -60,11 +60,11 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-19" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Attack(target: Character, points: float) : void" vertex="1">
           <mxGeometry height="36" width="250" y="460" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-20" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ {abstract} ShowAttackMessage() : void" vertex="1">
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-20" parent="qTEnlNLvBm2MGWcEwCtT-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ {abstract} AttackMessage() : void" vertex="1">
           <mxGeometry height="26" width="250" y="496" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-21" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Warrior" vertex="1">
-          <mxGeometry height="152" width="160" x="540" y="140" as="geometry" />
+          <mxGeometry height="136" width="160" x="540" y="140" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-22" parent="qTEnlNLvBm2MGWcEwCtT-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# AttackType: string" vertex="1">
           <mxGeometry height="26" width="160" y="26" as="geometry" />
@@ -75,11 +75,11 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-24" parent="qTEnlNLvBm2MGWcEwCtT-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Warrior(name: string, health: float, maxHealth: float)" vertex="1">
           <mxGeometry height="50" width="160" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-25" parent="qTEnlNLvBm2MGWcEwCtT-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ ShowAttackMessage() : void" vertex="1">
-          <mxGeometry height="42" width="160" y="110" as="geometry" />
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-25" parent="qTEnlNLvBm2MGWcEwCtT-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ AttackMessage() : void" vertex="1">
+          <mxGeometry height="26" width="160" y="110" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-26" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Mage" vertex="1">
-          <mxGeometry height="152" width="160" x="540" y="310" as="geometry" />
+          <mxGeometry height="136" width="160" x="540" y="310" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-27" parent="qTEnlNLvBm2MGWcEwCtT-26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# AttackType: string" vertex="1">
           <mxGeometry height="26" width="160" y="26" as="geometry" />
@@ -90,11 +90,11 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-29" parent="qTEnlNLvBm2MGWcEwCtT-26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Mage(name: string, health: float, maxHealth: float)" vertex="1">
           <mxGeometry height="50" width="160" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-30" parent="qTEnlNLvBm2MGWcEwCtT-26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ ShowAttackMessage() : void" vertex="1">
-          <mxGeometry height="42" width="160" y="110" as="geometry" />
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-30" parent="qTEnlNLvBm2MGWcEwCtT-26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ AttackMessage() : void" vertex="1">
+          <mxGeometry height="26" width="160" y="110" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-31" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Archer" vertex="1">
-          <mxGeometry height="152" width="160" x="540" y="480" as="geometry" />
+          <mxGeometry height="136" width="160" x="540" y="480" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-32" parent="qTEnlNLvBm2MGWcEwCtT-31" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# AttackType: string" vertex="1">
           <mxGeometry height="26" width="160" y="26" as="geometry" />
@@ -105,11 +105,11 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-34" parent="qTEnlNLvBm2MGWcEwCtT-31" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Archer(name: string, health: float, maxHealth: float)" vertex="1">
           <mxGeometry height="50" width="160" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-35" parent="qTEnlNLvBm2MGWcEwCtT-31" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ ShowAttackMessage() : void" vertex="1">
-          <mxGeometry height="42" width="160" y="110" as="geometry" />
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-35" parent="qTEnlNLvBm2MGWcEwCtT-31" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ AttackMessage() : void" vertex="1">
+          <mxGeometry height="26" width="160" y="110" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-36" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Ranger" vertex="1">
-          <mxGeometry height="152" width="160" x="540" y="650" as="geometry" />
+          <mxGeometry height="136" width="160" x="540" y="650" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-37" parent="qTEnlNLvBm2MGWcEwCtT-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# AttackType: string" vertex="1">
           <mxGeometry height="26" width="160" y="26" as="geometry" />
@@ -120,8 +120,8 @@
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-39" parent="qTEnlNLvBm2MGWcEwCtT-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Ranger(name: string, health: float, maxHealth: float)" vertex="1">
           <mxGeometry height="50" width="160" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="qTEnlNLvBm2MGWcEwCtT-40" parent="qTEnlNLvBm2MGWcEwCtT-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ ShowAttackMessage() : void" vertex="1">
-          <mxGeometry height="42" width="160" y="110" as="geometry" />
+        <mxCell id="qTEnlNLvBm2MGWcEwCtT-40" parent="qTEnlNLvBm2MGWcEwCtT-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ AttackMessage() : void" vertex="1">
+          <mxGeometry height="26" width="160" y="110" as="geometry" />
         </mxCell>
         <mxCell id="qTEnlNLvBm2MGWcEwCtT-45" edge="1" parent="1" style="endArrow=block;html=1;endFill=0;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;curved=0;strokeWidth=2;" value="">
           <mxGeometry relative="1" width="160" as="geometry">

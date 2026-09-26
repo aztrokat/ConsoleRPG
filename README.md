@@ -14,21 +14,25 @@ This project is a console C# application created as an object-oriented programmi
 
 **For developers:** The program can be opened via .slnx file
 
-### New Features
+## Fixes
 
-* Created a `.gitignore` file
-* Turned the program into `.slnx` file (Visual Studio) and splited the classes
+### Encapsulation Improvements
+* Moved the `_name` field in the `Character` class back to `private`.
+* The `Character` class and its subclasses now access the character's name safely using the `GetName()` method instead of reading the field directly.
 
-### Fixes
+### Method Refactoring
+* Updated `GetHealth()` to return raw health values as an array in a `[ _health, _maxHealth ]` format.
+* Renamed `ShowMessage()` to `Message()`. It now accepts only the text string. This method was simplified to improve readability and allow universal deployment across all action types without restricted string construction.
+* Renamed `ShowAttackMessage()` to `AttackMessage()`.
+	
+### Output & Syntax Fixes
+* Fixed string interpolation formatting within multi-line string literals (triple quotes).
 
-* When the character is already at maximum health, `Heal()` now reports a message and doesn't provide healing
-* Fixed strict `<` comparison in `ArePointsValid()`
-* Corrected the typo `unconscious`
-* Made `ShowAttackMessage()` in `Character` class abstract
-* Made `ShowAttackMessage()` in `Character` class abstract in the UML diagram
-* Placed test code in `Main()` to the seperate method `Test()`
-* `Character` constructor now checks `health <= _maxHealth` instead of `health <= maxHealth`
+### UML Diagram Updates
+* Updated method names and parameters across the entire diagram to accurately match the new code base.
+* Switched the `_name` field access modifier from protected to private.
 
-### Known Issues
+## Known Issues
 
-* `_name` is still `protected`, allowing derived classes to access it directly.
+### Encapsulation
+* `_health` and `_maxHealth` fields can still be accessed directly within the class scope, requiring property refactoring.

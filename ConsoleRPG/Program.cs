@@ -6,7 +6,6 @@ class Program
     static void Main()
     {
         Test();
-
     }
 
     static void Test()
@@ -24,8 +23,8 @@ class Program
         fatuiAgent.Attack(diluc, 10);
         Console.WriteLine();
 
-        Console.WriteLine($"{diluc.GetName()}\'s health is {diluc.GetHealth()}");
-        Console.WriteLine($"{fatuiAgent.GetName()}\'s health is {fatuiAgent.GetHealth()}");
+        Console.WriteLine($"{diluc.GetName()}\'s health is {diluc.GetHealth()[0]}");
+        Console.WriteLine($"{fatuiAgent.GetName()}\'s health is {fatuiAgent.GetHealth()[0]}");
         Console.WriteLine();
 
         for (int i = 0; i < 2; i++)
@@ -47,7 +46,4 @@ class Program
 
 // TODO Add experience points
 // TODO Add character levels and stats upgrades
-// TODO Refine interpolation for long text using triple quotes
 // TODO Revise my code according to The Style Convention
-
-//_name is still protected, allowing derived classes to access it directly.

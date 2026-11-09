@@ -1,81 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 
 namespace ConsoleRPG.Subclasses
 {
-    abstract class Character
+    abstract class Character : IDamagable, IAttackable
     {
-        protected string _name;
-        private float _health;
-        private float _maxHealth;
+        private string Name { get; }
+        public float Health { get; protected set; }
+        protected float MaxHealth { get; }
+        
         protected abstract string AttackType { get; } // Overriden in children
 
         public Character(string name, float health, float maxHealth)
         {
-            if (IsNameValid(name))
+            if (Validator.IsNameValid(name))
             {
-                _name = name;
+                Name = name;
             }
 
             if (maxHealth > 0)
             {
-                _maxHealth = maxHealth;
+                MaxHealth = maxHealth;
             }
-            else _maxHealth = 100;
+            else MaxHealth = 100;
 
-            if (health > 0 && health <= _maxHealth)
-            {
-                _health = health;
-            }
-            else _health = _maxHealth;
-        }
-
-        // Method for name validation
-        protected bool IsNameValid(string name)
-        {
-            if (!string.IsNullOrEmpty(name))
-            {
-                return true;
-            }
-            else return false;
-        }
-
-        protected bool ArePointsValid(float points, float coefficient)
-        {
-            return (points > 0) && (points <= _maxHealth * coefficient);
-        }
-
-        // Name setter method
-        public void SetName(string name)
-        {
-            if (IsNameValid(name))
-            {
-                _name = name;
-            }
-        }
-
-        // Name getter method
-        public string GetName()
-        {
-            if (IsNameValid(_name))
-            {
-                return _name;
-            }
-            else return "Invalid name";
-        }
-
-        // Health getter in percentage form
-        public string GetHealth()
-        {
-            var healthPercentage = (_health / _maxHealth) * 100;
-            return $"{healthPercentage:0.0}%";
-
-        }
-
-        protected bool IsAlive()
-        {
-            return _health > 0;
+            Health = MaxHealth;
         }
 
         protected void ShowMessage(string message, float points = 0)
@@ -86,24 +37,24 @@ namespace ConsoleRPG.Subclasses
         // Healing method
         public void Heal(float points)
         {
-            if (ArePointsValid(points, 0.3f))
+            if (Validator.ArePointsValid(points, 0.3f, MaxHealth))
             {
                 
-                if(_health == _maxHealth)
+                if(Health == MaxHealth)
                 {
-                    Console.WriteLine($"{_name} has full health\n");
+                    Console.WriteLine($"{Name} has full health\n");
                 }
                 else
                 {
-                    _health += points;
+                    Health += points;
 
-                    if (_health > _maxHealth)
+                    if (Health > MaxHealth)
                     {
-                        points -= (_health - _maxHealth);
-                        _health = _maxHealth;
+                        points -= (Health - MaxHealth);
+                        Health = MaxHealth;
                     }
 
-                    ShowMessage($"{_name} has healed themselves.\nCurrent health: {_health}.\nHealth points restored: ", points);
+                    ShowMessage($"{Name} have healed themselves.\nCurrent health: {Health}.\nHealth points restored: ", points);
                 }
 
             }
@@ -111,50 +62,97 @@ namespace ConsoleRPG.Subclasses
 
         }
 
-        // Method of character dying
-        protected void OnDead()
-        {
-            _health = 0; //In case health is negative, it becomes 0
-            ShowMessage($"{_name} has been knocked down.\nUse health potion to revive.\nCurrent health is", _health);
-        }
-
-        // Method of taking damage
-        protected void GetDamage(float points)
-        {
-            _health -= points;
-
-            // Death check
-            if (!IsAlive())
-            {
-                OnDead();
-            }
-        }
 
         // Common attack method for all characters
         // Attack-specific behavior is provided by ShowAttackMessage()
-        public void Attack(Character target, float points)
+        public void Attack(IDamagable target, float points)
         {
-            if (ArePointsValid(points, 0.2f))
+            if (Validator.ArePointsValid(points, 0.2f, MaxHealth))
             {
                 // If the target is already dead before the attack, the message shows
-                if (!target.IsAlive())
+                if (!IDamagable.IsAlive(target))
                 {
-                    Console.WriteLine($"{target._name} is unconscious and cannot be attacked.");
+                    Console.WriteLine($"{target.Name} is unconscious and cannot be attacked.");
                 }
                 else
                 {
                     // Executes if the target is alive before being attacked
-                    ShowMessage($"""{_name} attacks {target._name} with {AttackType}.\nDamage points caused:""", points);
+                    ShowMessage($"""{Name} attacks {target.Name} with {AttackType}.\nDamage points caused:""", points);
                     target.GetDamage(points);
 
                     // Shows attack message if the target is still alive
-                    if (target.IsAlive()) ShowAttackMessage();
+                    if (IDamagable.IsAlive(target)) ShowAttackMessage();
                 }
             }
             else ShowMessage("Unsuccessful attack.");
         }
 
         public abstract void ShowAttackMessage(); // Overriden in children
+
+    }
+
+    interface IAttackable
+    {
+
+    }
+
+    interface IDamagable
+    {
+        public float Health { get; protected set; }
+        public float MaxHealth { get; }
+
+        // Method of taking damage
+        protected void GetDamage(float points)
+        {
+            Health -= points;
+
+            // Death check
+            if (!IsAlive(this))
+            {
+                OnDead();
+            }
+        }
+
+        // Static method of vitality check
+        static bool IsAlive(IDamagable target)
+        {
+            return target.Health > 0;
+        }
+
+        // Method of character dying
+        protected void OnDead()
+        {
+            Health = 0; //In case health is negative, it becomes 0
+        }
+
+        // Health getter in percentage form
+        public string GetHealth()
+        {
+            var healthPercentage = (Health / MaxHealth) * 100;
+            return $"{healthPercentage:0.0}%";
+
+        }
+
+
+    }
+
+    public static class Validator
+    {
+
+        // Method for name validation
+        public static bool IsNameValid(string name)
+        {
+            if (!string.IsNullOrEmpty(name))
+            {
+                return true;
+            }
+            else return false;
+        }
+
+        public static bool ArePointsValid(float points, float coefficient, float maxHealth)
+        {
+            return (points > 0) && (points <= maxHealth * coefficient);
+        }
 
     }
 }

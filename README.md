@@ -10,29 +10,34 @@ This project is a console C# application created as an object-oriented programmi
 * Custom namespaces (directories)
 
 ## Class diagram
-<img src="CharacterDiagram.png" width=580>
+<img src="CharacterDiagram.png" width=620>
 
 **For developers:** The program can be opened via .slnx file
 
-## Fixes
+## Changelog
 
-### Encapsulation Improvements
-* Moved the `_name` field in the `Character` class back to `private`.
-* The `Character` class and its subclasses now access the character's name safely using the `GetName()` method instead of reading the field directly.
+### Refactoring
+* Added the abstract base class `Entity` for `Character` and `Enemy`; shared logic (`Attack()`, `TakeDamage()`, `Health`) now lives there.
+* Added the static `Validator` class for data validation.
+* Added the `EnemyKind` enum (`Slime`, `Thief`, `Dragon`, `Fatui`) to distinguish enemy types.
+* Added the abstract method `CanAttack()` to `Entity`. Each derived class defines its valid targets, so characters can no longer attack other characters, and enemies can no longer attack other enemies.
+* Replaced the `IsAlive(float health)` method with the read-only property `Entity.IsAlive`.
+* Renamed `GetDamage()` to `TakeDamage()`.
+* Removed unused methods: `SetName()` and `GetName()`.
 
-### Method Refactoring
-* Updated `GetHealth()` to return raw health values as an array in a `[ _health, _maxHealth ]` format.
-* Renamed `ShowMessage()` to `Message()`. It now accepts only the text string. This method was simplified to improve readability and allow universal deployment across all action types without restricted string construction.
-* Renamed `ShowAttackMessage()` to `AttackMessage()`.
-	
-### Output & Syntax Fixes
-* Fixed string interpolation formatting within multi-line string literals (triple quotes).
+### Game Rules
+* `Health` is no longer set through the `Entity` constructor: a new entity always starts with `Health` equal to `MaxHealth`.
+* An attacker must now be alive to attack.
 
-### UML Diagram Updates
-* Updated method names and parameters across the entire diagram to accurately match the new code base.
-* Switched the `_name` field access modifier from protected to private.
+### Output Fixes
+* Fixed the typo in the "has healed themselves" message.
+* Removed `ShowAttackMessage()` from `Attack()`.
+* Temporarily removed the `ShowMessage()` call from `OnDead()`.
 
-## Known Issues
+### UML Diagram
+* Added the `EnemyKind` enumeration and the static `Validator` class, and linked them to the classes that use them.
+* Fixed access modifiers, getters, and setters in the main classes and their subclasses.
 
-### Encapsulation
-* `_health` and `_maxHealth` fields can still be accessed directly within the class scope, requiring property refactoring.
+### Known Issues
+* Attack messages are hard-coded and don't show the real names of the attacker and the target.
+* `OnDead()` currently prints no message.

@@ -1,5 +1,6 @@
 ﻿using System;
 using ConsoleRPG.Subclasses;
+using ConsoleRPG.Classes;
 
 class Program
 {
@@ -10,8 +11,8 @@ class Program
 
     static void Test()
     {
-        Warrior diluc = new Warrior("Diluc", 100, 100);
-        Archer fatuiAgent = new Archer("Ivan", 100, 120);
+        Warrior diluc = new Warrior("Diluc", 100);
+        Enemy fatuiAgent = new Enemy(EnemyKind.Fatui, 120);
 
         diluc.Heal(5);
         diluc.Attack(fatuiAgent, 15);
@@ -23,15 +24,9 @@ class Program
         fatuiAgent.Attack(diluc, 10);
         Console.WriteLine();
 
-        Console.WriteLine($"{diluc.GetName()}\'s health is {diluc.GetHealth()[0]}");
-        Console.WriteLine($"{fatuiAgent.GetName()}\'s health is {fatuiAgent.GetHealth()[0]}");
+        Console.WriteLine($"{diluc.Name}\'s health is {diluc.Health}/{diluc.MaxHealth}");
+        Console.WriteLine($"{fatuiAgent.Kind.ToString()}\'s health is {fatuiAgent.Health}/{fatuiAgent.MaxHealth}");
         Console.WriteLine();
-
-        for (int i = 0; i < 2; i++)
-        {
-            fatuiAgent.Heal(30);
-            Console.WriteLine();
-        }
 
         for (int i = 0; i < 12; i++)
         {
@@ -43,7 +38,3 @@ class Program
     }
 
 }
-
-// TODO Add experience points
-// TODO Add character levels and stats upgrades
-// TODO Revise my code according to The Style Convention

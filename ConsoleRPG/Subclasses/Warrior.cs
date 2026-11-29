@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleRPG.Classes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -9,12 +10,12 @@ namespace ConsoleRPG.Subclasses
 
         protected override string AttackType => "sword";
 
-        public Warrior(string name, float health, float maxHealth)
-                : base(name, health, maxHealth) { }
+        public Warrior(string name, float maxHealth)
+                : base(name, maxHealth) { }
 
-        public override void ShowAttackMessage()
+        public override void AttackMessage()
         {
-            Console.WriteLine($"{_name} is such a good swordsman!");
+            Console.WriteLine($"{Name} is such a good swordsman!");
         }
     }
 }

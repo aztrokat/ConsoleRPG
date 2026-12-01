@@ -17,27 +17,11 @@ This project is a console C# application created as an object-oriented programmi
 ## Changelog
 
 ### Refactoring
-* Added the abstract base class `Entity` for `Character` and `Enemy`; shared logic (`Attack()`, `TakeDamage()`, `Health`) now lives there.
-* Added the static `Validator` class for data validation.
-* Added the `EnemyKind` enum (`Slime`, `Thief`, `Dragon`, `Fatui`) to distinguish enemy types.
-* Added the abstract method `CanAttack()` to `Entity`. Each derived class defines its valid targets, so characters can no longer attack other characters, and enemies can no longer attack other enemies.
-* Replaced the `IsAlive(float health)` method with the read-only property `Entity.IsAlive`.
-* Renamed `GetDamage()` to `TakeDamage()`.
-* Removed unused methods: `SetName()` and `GetName()`.
-
-### Game Rules
-* `Health` is no longer set through the `Entity` constructor: a new entity always starts with `Health` equal to `MaxHealth`.
-* An attacker must now be alive to attack.
-
-### Output Fixes
-* Fixed the typo in the "has healed themselves" message.
-* Removed `ShowAttackMessage()` from `Attack()`.
-* Temporarily removed the `ShowMessage()` call from `OnDead()`.
+* Renamed `HealthPercent()` to `HealthRatio()`. It now returns health in the `[health]/[maxHealth]` format.
+* Added the `DisplayName` property to `Entity`. Each derived class provides its own name, so messages can show who is acting.
 
 ### UML Diagram
-* Added the `EnemyKind` enumeration and the static `Validator` class, and linked them to the classes that use them.
-* Fixed access modifiers, getters, and setters in the main classes and their subclasses.
+* Updated `Entity`: renamed `HealthPercent()` to `HealthRatio()` and added `DisplayName`.
 
 ### Known Issues
-* Attack messages are hard-coded and don't show the real names of the attacker and the target.
 * `OnDead()` currently prints no message.

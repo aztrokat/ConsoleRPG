@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Страница-1" id="rFYngT3AcGZFuPOo85wF">
-    <mxGraphModel dx="1988" dy="1151" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1653" dy="957" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -108,7 +108,7 @@
           <mxGeometry height="26" width="250" y="86" as="geometry" />
         </mxCell>
         <mxCell id="3V04koGdqo8pNfil6qfC-132" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;i&gt;Entity&lt;/i&gt;" vertex="1">
-          <mxGeometry height="310" width="250" x="710" y="1160" as="geometry">
+          <mxGeometry height="336" width="250" x="710" y="1160" as="geometry">
             <mxRectangle height="30" width="90" x="60" y="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -121,29 +121,32 @@
         <mxCell id="3V04koGdqo8pNfil6qfC-138" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ IsAlive: bool {readOnly}" vertex="1">
           <mxGeometry height="26" width="250" y="78" as="geometry" />
         </mxCell>
+        <mxCell id="SRKDwbJ_-Rb7taKGdGiE-1" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ DisplayName: string {protected set}" vertex="1">
+          <mxGeometry height="26" width="250" y="104" as="geometry" />
+        </mxCell>
         <mxCell id="3V04koGdqo8pNfil6qfC-134" parent="3V04koGdqo8pNfil6qfC-132" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
-          <mxGeometry height="8" width="250" y="104" as="geometry" />
+          <mxGeometry height="8" width="250" y="130" as="geometry" />
         </mxCell>
         <mxCell id="3V04koGdqo8pNfil6qfC-135" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Entity(maxHealth: float)" vertex="1">
-          <mxGeometry height="26" width="250" y="112" as="geometry" />
-        </mxCell>
-        <mxCell id="3V04koGdqo8pNfil6qfC-136" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# {abstract} CanAttack(target: Entity) : bool" vertex="1">
           <mxGeometry height="26" width="250" y="138" as="geometry" />
         </mxCell>
-        <mxCell id="3V04koGdqo8pNfil6qfC-140" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Attack(target: Entity, points: float) : void" vertex="1">
+        <mxCell id="3V04koGdqo8pNfil6qfC-136" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# {abstract} CanAttack(target: Entity) : bool" vertex="1">
           <mxGeometry height="26" width="250" y="164" as="geometry" />
         </mxCell>
-        <mxCell id="3V04koGdqo8pNfil6qfC-107" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ TakeDamage(points: float) : void" vertex="1">
+        <mxCell id="3V04koGdqo8pNfil6qfC-140" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Attack(target: Entity, points: float) : void" vertex="1">
           <mxGeometry height="26" width="250" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="3V04koGdqo8pNfil6qfC-106" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# OnDead() : void" vertex="1">
+        <mxCell id="3V04koGdqo8pNfil6qfC-107" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ TakeDamage(points: float) : void" vertex="1">
           <mxGeometry height="26" width="250" y="216" as="geometry" />
         </mxCell>
-        <mxCell id="3V04koGdqo8pNfil6qfC-141" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ HealthPercent() : string" vertex="1">
+        <mxCell id="3V04koGdqo8pNfil6qfC-106" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# OnDead() : void" vertex="1">
           <mxGeometry height="26" width="250" y="242" as="geometry" />
         </mxCell>
+        <mxCell id="3V04koGdqo8pNfil6qfC-141" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ HealthRatio() : string" vertex="1">
+          <mxGeometry height="26" width="250" y="268" as="geometry" />
+        </mxCell>
         <mxCell id="3V04koGdqo8pNfil6qfC-142" parent="3V04koGdqo8pNfil6qfC-132" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="# ShowMessage(message: string, points: float = 0) : void" vertex="1">
-          <mxGeometry height="42" width="250" y="268" as="geometry" />
+          <mxGeometry height="42" width="250" y="294" as="geometry" />
         </mxCell>
         <mxCell id="MvAp3UKUvkmDvSPu5CUI-4" edge="1" parent="1" style="endArrow=block;html=1;endFill=0;edgeStyle=elbowEdgeStyle;elbow=vertical;rounded=0;curved=0;strokeWidth=2;entryX=0.522;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="3V04koGdqo8pNfil6qfC-109" value="">
           <mxGeometry height="50" relative="1" width="50" x="-0.2481" as="geometry">

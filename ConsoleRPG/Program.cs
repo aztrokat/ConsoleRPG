@@ -24,7 +24,7 @@ class Program
         fatuiAgent.Attack(diluc, 10);
         Console.WriteLine();
 
-        Console.WriteLine($"{diluc.Name}\'s health is {diluc.Health}/{diluc.MaxHealth}");
+        Console.WriteLine($"{diluc.DisplayName}\'s health is {diluc.Health}/{diluc.MaxHealth}");
         Console.WriteLine($"{fatuiAgent.Kind.ToString()}\'s health is {fatuiAgent.Health}/{fatuiAgent.MaxHealth}");
         Console.WriteLine();
 

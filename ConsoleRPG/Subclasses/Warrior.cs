@@ -15,7 +15,7 @@ namespace ConsoleRPG.Subclasses
 
         public override void AttackMessage()
         {
-            Console.WriteLine($"{Name} is such a good swordsman!");
+            Console.WriteLine($"{DisplayName} is such a good swordsman!");
         }
     }
 }

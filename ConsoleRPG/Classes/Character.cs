@@ -7,7 +7,6 @@ namespace ConsoleRPG.Classes
 {
     abstract class Character : Entity
     {
-        public string Name { get; }
         
         protected abstract string AttackType { get; } // Overriden in children
 
@@ -15,7 +14,7 @@ namespace ConsoleRPG.Classes
         {
             if (Validator.IsNameValid(name))
             {
-                Name = name;
+                DisplayName = name;
             }
         }
 
@@ -29,7 +28,7 @@ namespace ConsoleRPG.Classes
                 
                 if(Health == MaxHealth)
                 {
-                    Console.WriteLine($"{Name} has full health\n");
+                    Console.WriteLine($"{DisplayName} has full health\n");
                 }
                 else
                 {
@@ -41,7 +40,7 @@ namespace ConsoleRPG.Classes
                         Health = MaxHealth;
                     }
 
-                    ShowMessage($"{Name} have healed themselves.\nCurrent health: {Health}.\nHealth points restored: ", points);
+                    ShowMessage($"{DisplayName} have healed themselves.\nCurrent health: {Health}.\nHealth points restored: ", points);
                 }
 
             }

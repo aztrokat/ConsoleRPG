@@ -10,6 +10,8 @@ namespace ConsoleRPG.Classes
         public float Health { get; protected set; }
         public float MaxHealth { get; }
 
+        public string DisplayName { get; protected set; }
+
         public bool IsAlive => Health > 0;
 
         public Entity(float maxHealth)
@@ -34,12 +36,12 @@ namespace ConsoleRPG.Classes
                 // If the target is already dead before the attack, the message shows
                 if (!target.IsAlive)
                 {
-                    Console.WriteLine($"Enemy is unconscious and cannot be attacked.");
+                    Console.WriteLine($"{target.DisplayName} is unconscious and cannot be attacked.");
                 }
                 else
                 {
                     // Executes if the target is alive before being attacked
-                    ShowMessage($"Character attacks the enemy.\nDamage points caused:", points);
+                    ShowMessage($"{DisplayName} attacks the {target.DisplayName}.\nDamage points caused:", points);
                     target.TakeDamage(points);
 
                 }
@@ -68,10 +70,9 @@ namespace ConsoleRPG.Classes
         }
 
         // Health getter in percentage form
-        public string HealthPercent()
+        public string HealthRatio()
         {
-            var healthPercentage = (Health / MaxHealth) * 100;
-            return $"{healthPercentage:0.0}%";
+            return $"{Health}/{MaxHealth}";
         }
 
         protected void ShowMessage(string message, float points = 0)

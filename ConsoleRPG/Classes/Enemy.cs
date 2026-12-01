@@ -13,6 +13,7 @@ namespace ConsoleRPG.Classes
         public Enemy(EnemyKind kind, float maxHealth) : base(maxHealth)
         {
             Kind = kind;
+            DisplayName = Kind.ToString();
         }
 
         protected override bool CanAttack(Entity target) => target is Character;
